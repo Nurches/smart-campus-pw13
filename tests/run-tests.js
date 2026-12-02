@@ -2,7 +2,7 @@
 'use strict';
 const { BOOKINGS } = require('../src/bookings.js');
 const { checkAvailability, overlaps } = require('../src/availability.js');
-const { validateRequest, parseLocal } = require('../src/validation.js');
+const { validateRequest, parseLocal, limitInHours } = require('../src/validation.js');
 
 // Fixed clock so results are reproducible: 1 Dec 2026, 08:00 local time.
 const NOW = new Date(2026, 11, 1, 8, 0);
@@ -94,6 +94,11 @@ test('R5', '121 min on a blocked room: validation still wins (rule order unchang
 });
 test('R6', 'bookings unchanged after the 121-minute checks', () => {
   expect(JSON.stringify(BOOKINGS), snapshot, 'bookings JSON'); expect(BOOKINGS.length, 3, 'count');
+});
+test('R7', 'hours text is derived from the limit, not hard-coded', () => {
+  expect(limitInHours(120), ' (2 hours)', '120'); expect(limitInHours(60), ' (1 hour)', '60'); expect(limitInHours(90), '', '90');
+  expect(run('2026-12-15T10:30', 121).message,
+    'Too long: a booking can last at most 120 minutes (2 hours). You entered 121 minutes \u2014 please choose 120 minutes or less.', 'full message');
 });
 // T8 again after all extra tests ran
 test('T8b', 'booking data still unchanged after all checks', () => expect(JSON.stringify(BOOKINGS), snapshot, 'bookings JSON'));
