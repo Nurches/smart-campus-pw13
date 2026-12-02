@@ -70,8 +70,33 @@ test('U17', 'validateRequest throws on invalid clock', () => {
   let threw = false; try { validateRequest({ start: '2026-12-15T10:30', durationMin: 30 }, new Date('x')); } catch (e) { threw = true; }
   expect(threw, true, 'threw');
 });
+// ---- Regression tests for Issue #2 (duration feedback, Practice Work #13) ----
+test('R1', '121 min: rejected, no decision, same reason code', () => {
+  const r = run('2026-12-15T10:30', 121);
+  expect(r.available, null, 'available'); expect(r.reasonCode, 'DURATION_OUT_OF_RANGE', 'code');
+});
+test('R2', '121 min: message names the 120-minute limit, the entered value and the fix', () => {
+  const m = run('2026-12-15T10:30', 121).message;
+  expect(m.includes('at most 120 minutes'), true, 'mentions limit');
+  expect(m.includes('You entered 121 minutes'), true, 'mentions entered value');
+  expect(m.includes('120 minutes or less'), true, 'tells how to fix');
+});
+test('R3', '120 min still accepted (boundary unchanged)', () => {
+  const r = run('2026-12-15T10:30', 120); expect(r.available, true, 'available'); expect(r.reasonCode, 'AVAILABLE', 'code');
+});
+test('R4', '0 min: rejected with the unchanged message', () => {
+  const r = run('2026-12-15T10:30', 0);
+  expect(r.reasonCode, 'DURATION_OUT_OF_RANGE', 'code');
+  expect(r.message, 'Duration must be greater than 0 and at most 120 minutes (you entered 0).', 'message');
+});
+test('R5', '121 min on a blocked room: validation still wins (rule order unchanged)', () => {
+  expect(run('2026-12-15T10:30', 121, true).reasonCode, 'DURATION_OUT_OF_RANGE', 'code');
+});
+test('R6', 'bookings unchanged after the 121-minute checks', () => {
+  expect(JSON.stringify(BOOKINGS), snapshot, 'bookings JSON'); expect(BOOKINGS.length, 3, 'count');
+});
 // T8 again after all extra tests ran
-test('T8b', 'booking data still unchanged after all 25 checks', () => expect(JSON.stringify(BOOKINGS), snapshot, 'bookings JSON'));
+test('T8b', 'booking data still unchanged after all checks', () => expect(JSON.stringify(BOOKINGS), snapshot, 'bookings JSON'));
 
 // ---- Report ----
 let pass = 0;
