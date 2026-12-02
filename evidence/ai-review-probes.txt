@@ -1,0 +1,6 @@
+"0121" -> {"available":null,"reasonCode":"DURATION_OUT_OF_RANGE","message":"Too long: a booking can last at most 120 minutes (2 hours). You entered 121 minutes — please choose 120 minutes or less."}
+"99999999999999999999" -> {"available":null,"reasonCode":"DURATION_OUT_OF_RANGE","message":"Too long: a booking can last at most 120 minutes (2 hours). You entered 100000000000000000000 minutes — please choose 120 minutes or less."}
+"121 " -> {"available":null,"reasonCode":"DURATION_OUT_OF_RANGE","message":"Too long: a booking can last at most 120 minutes (2 hours). You entered 121 minutes — please choose 120 minutes or less."}
+"-121" -> {"available":null,"reasonCode":"DURATION_OUT_OF_RANGE","message":"Duration must be greater than 0 and at most 120 minutes (you entered -121)."}
+"<b>121</b>" -> {"available":null,"reasonCode":"INVALID_DURATION","message":"Duration must be a whole number of minutes."}
+10k: 19.06ms
