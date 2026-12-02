@@ -39,7 +39,13 @@
       return fail('INVALID_DURATION', 'Duration must be a whole number of minutes.');
     }
     var duration = parseInt(durStr, 10);
-    if (duration <= 0 || duration > MAX_DURATION_MIN) {
+    if (duration > MAX_DURATION_MIN) {
+      // Issue #1: say which limit was broken and how to fix the input.
+      return fail('DURATION_OUT_OF_RANGE',
+        'Too long: a booking can last at most ' + MAX_DURATION_MIN + ' minutes (2 hours). ' +
+        'You entered ' + duration + ' minutes — please choose ' + MAX_DURATION_MIN + ' minutes or less.');
+    }
+    if (duration <= 0) {
       return fail('DURATION_OUT_OF_RANGE',
         'Duration must be greater than 0 and at most ' + MAX_DURATION_MIN + ' minutes (you entered ' + duration + ').');
     }
