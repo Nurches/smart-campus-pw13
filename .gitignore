@@ -1,0 +1,16 @@
+# dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.log
+
+# local secrets and environment files (never commit)
+.env
+.env.*
+*.pem
+*.key
+
+# editor / OS noise
+.DS_Store
+.idea/
+.vscode/
